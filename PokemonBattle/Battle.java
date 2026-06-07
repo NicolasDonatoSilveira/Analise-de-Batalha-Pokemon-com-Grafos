@@ -15,7 +15,7 @@ public class Battle {
 
     public void startBattle() {
 
-        while (activeA < teamA.size() && activeB < teamB.size()) {
+        while (teamA.size() > 0 && teamB.size() > 0) {
 
             Pokemon p1 = teamA.get(activeA);
             Pokemon p2 = teamB.get(activeB);
@@ -32,12 +32,14 @@ public class Battle {
 
             if (state.hp1 <= 0) {
                 System.out.println(p1.name + " foi derrotado!");
-                activeA++;
+                teamA.remove(activeA);
+                if (!teamA.isEmpty()) activeA = NextPokemon.TeamPicker(teamB.get(activeB), teamA).peek().position;
             }
 
             if (state.hp2 <= 0) {
                 System.out.println(p2.name + " foi derrotado!");
-                activeB++;
+                teamB.remove(activeB);
+                if (!teamB.isEmpty()) activeB = NextPokemon.TeamPicker(teamA.get(activeA), teamB).peek().position;
             }
         }
 
@@ -49,30 +51,51 @@ public class Battle {
 
     private State battlePokemon(State state) {
 
-        Random rand = new Random();
-
         while (state.hp1 > 0 && state.hp2 > 0) {
 
-            int move1 =
-                rand.nextInt(state.p1.moves.size());
+            int move1 = state.p1.moves.indexOf(NextPokemon.MovePicker(state.p2, state.p1).move);
+            String move1name = state.p1.moves.get(move1).name;
 
-            int move2 =
-                rand.nextInt(state.p2.moves.size());
+            int move2 = state.p2.moves.indexOf(NextPokemon.MovePicker(state.p1, state.p2).move);
+            String move2name = state.p2.moves.get(move2).name;
 
             state = state.step(move1, move2);
 
-            System.out.println(
-                state.p1.name + " HP: " + state.hp1
-            );
+            if(state.p1.speed >= state.p2.speed){
+                System.out.println(
+                    "[" + state.p1.name + "] Usou: " + move1name + " - HP: " + state.hp1 + "%" + " Score: " + NextPokemon.MovePicker(state.p2, state.p1).moveScore
+                );
 
-            System.out.println(
-                state.p2.name + " HP: " + state.hp2
-            );
+                if (state.hp2 == 0){
+                    System.out.println(
+                        "[" + state.p2.name + "] Tentou usar: " + move2name + " - HP: " + state.hp2 + "%" + " Score: " + NextPokemon.MovePicker(state.p1, state.p2).moveScore
+                    ); 
+                } else {
+                    System.out.println(
+                        "[" + state.p2.name + "] Usou: " + move2name + " - HP: " + state.hp2 + "%" + " Score: " + NextPokemon.MovePicker(state.p1, state.p2).moveScore
+                    ); 
+                }
+                
+            } else {
+                System.out.println(
+                    "[" + state.p2.name + "] Usou: " + move2name + " - HP: " + state.hp2 + "%" + " Score: " + NextPokemon.MovePicker(state.p1, state.p2).moveScore
+                );
+
+                if (state.hp1 == 0){
+                    System.out.println(
+                        "[" + state.p1.name + "] Tentou usar: " + move1name + " - HP: " + state.hp1 + "%" + " Score: " + NextPokemon.MovePicker(state.p2, state.p1).moveScore
+                    );
+                } else {
+                    System.out.println(
+                        "[" + state.p1.name + "] Usou: " + move1name + " - HP: " + state.hp1 + "%" + " Score: " + NextPokemon.MovePicker(state.p2, state.p1).moveScore
+                    );
+                }
+                
+            }
 
             System.out.println("----------------");
         }
 
         return state;
     }
-    
 }
