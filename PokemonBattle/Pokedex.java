@@ -34,7 +34,17 @@ public class Pokedex {
         80,
         65,
         Arrays.asList(MoveDb.IronHead, MoveDb.MetalClaw, MoveDb.BugBuzz, MoveDb.Recover));
-    
+
+    public static final Pokemon caterpie = new Pokemon(
+        "Catatau",
+        Arrays.asList(Type.BUG),
+        700,
+        1310,
+        1100,
+        505,
+        801,
+        650,
+        Arrays.asList(MoveDb.SolarBeam, MoveDb.LotusPrimaria, MoveDb.BugBuzz, MoveDb.Recover));
     public static final Pokemon decidueye = new Pokemon(
         "Decidueye",
         Arrays.asList(Type.GRASS, Type.GHOST),
