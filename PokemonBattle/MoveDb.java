@@ -36,4 +36,8 @@ public class MoveDb {
     public static final Move IronHead       = new Move("Iron Head",       Type.STEEL,     Category.PHYSICAL,   80);
     public static final Move PlayRough      = new Move("Play Rough",      Type.FAIRY,     Category.PHYSICAL,   90);
     public static final Move DazzlingGleam  = new Move("Dazzling Gleam",  Type.FAIRY,     Category.SPECIAL, 80);
+    public static final Move LotusPrimaria  = new Move("Lótus Primária",  Type.FIGHTING,     Category.PHYSICAL, 180);
+    public static final Move SolarBeam  = new Move("Solar Beam",  Type.GRASS,     Category.SPECIAL, 120);
+    public static final Move Outrage  = new Move("Outarage",  Type.DRAGON,     Category.PHYSICAL, 100);
+
 }
