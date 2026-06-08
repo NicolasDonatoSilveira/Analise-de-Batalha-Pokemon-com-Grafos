@@ -1,3 +1,6 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.*;
 
 public class BattleGraph {
@@ -120,4 +123,42 @@ public class BattleGraph {
 
     public Node getRoot() { return root; }
     public Map<String, Node> getAllNodes() { return nodes; }
+
+    public void exportToDot(String filename) throws IOException {
+        PrintWriter writer = new PrintWriter(new FileWriter(filename));
+
+        writer.println("digraph BattleGraph {");
+        writer.println("rankdir=LR;");
+
+        for (Node node : nodes.values()) {
+
+            String nodeId = node.state.identity();
+
+            if (node.isTerminal) {
+                writer.printf(
+                    "\"%s\" [shape=doublecircle];%n",
+                    nodeId
+                );
+            }
+
+            for (Edge edge : node.edges) {
+
+                String targetId = edge.target.state.identity();
+
+                String label =
+                    edge.move1.name + " / " +
+                    edge.move2.name;
+
+                writer.printf(
+                    "\"%s\" -> \"%s\" [label=\"%s\"];%n",
+                    nodeId,
+                    targetId,
+                    label
+                );
+            }
+        }
+
+        writer.println("}");
+        writer.close();
+    }
 }

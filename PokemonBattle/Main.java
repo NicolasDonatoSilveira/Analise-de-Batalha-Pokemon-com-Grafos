@@ -6,7 +6,7 @@ public class Main {
         List<Pokemon> teamA = new ArrayList<>();
         List<Pokemon> teamB = new ArrayList<>();
 
-        teamA.add(Pokedex.caterpie);
+        teamA.add(Pokedex.charizard);
         teamA.add(Pokedex.feraligatr);
         teamA.add(Pokedex.scizor);
         teamA.add(Pokedex.decidueye);
