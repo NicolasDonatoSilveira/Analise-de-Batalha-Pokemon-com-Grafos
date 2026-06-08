@@ -23,7 +23,39 @@ public class BattleGraph {
             this.target = target;
         }
     }
+public String toDot() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("digraph BattleGraph {\n");
+    sb.append("  rankdir=TB;\n");
+    sb.append("  node [shape=box, fontsize=10];\n\n");
 
+    for (Node node : nodes.values()) {
+        String key = node.state.identity();
+        String label = node.state.p1.name + " " + node.state.hp1 + "%\\n"
+                     + node.state.p2.name + " " + node.state.hp2 + "%";
+
+        // Cor do nodo: verde = p1 venceu, vermelho = p2 venceu, azul = em jogo
+        String color;
+        if (node.isTerminal && node.state.hp1 > 0) color = "lightgreen";
+        else if (node.isTerminal && node.state.hp2 > 0) color = "salmon";
+        else color = "lightblue";
+
+        sb.append("  \"").append(key).append("\"")
+          .append(" [label=\"").append(label).append("\"")
+          .append(", style=filled, fillcolor=").append(color).append("];\n");
+
+        for (Edge e : node.edges) {
+            String targetKey = e.target.state.identity();
+            String edgeLabel = e.move1.name + "\\n" + e.move2.name;
+            sb.append("  \"").append(key).append("\" -> \"")
+              .append(targetKey).append("\"")
+              .append(" [label=\"").append(edgeLabel).append("\"];\n");
+        }
+    }
+
+    sb.append("}\n");
+    return sb.toString();
+}
     private Map<String, Node> nodes = new HashMap<>();
     private Node root;
 

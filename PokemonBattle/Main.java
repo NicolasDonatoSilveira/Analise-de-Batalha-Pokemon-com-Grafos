@@ -24,5 +24,6 @@ public class Main {
 
         battle.startBattle();
         battle.analyzeGraphs();
+        battle.exportGraph(Pokedex.garchomp, Pokedex.gengar, "garchomp_vs_gengar.dot");
     }
 }

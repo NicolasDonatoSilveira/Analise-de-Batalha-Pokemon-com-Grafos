@@ -55,6 +55,22 @@ public class Battle {
             System.out.println("\nTIME A VENCEU!");
     }
 
+ public void exportGraph(Pokemon p1, Pokemon p2, String filename) {
+    try {
+        p1.currentHP = 100;
+        p2.currentHP = 100;
+        State initial = new State(p1, p2);
+        BattleGraph graph = new BattleGraph(initial);
+
+        java.nio.file.Files.writeString(
+            java.nio.file.Path.of(filename),
+            graph.toDot()
+        );
+        System.out.println("Grafo exportado: " + filename);
+    } catch (Exception e) {
+        System.out.println("Erro ao exportar grafo: " + e.getMessage());
+    }
+}
     public void analyzeGraphs() {
 
         System.out.println("\n============================================================");
