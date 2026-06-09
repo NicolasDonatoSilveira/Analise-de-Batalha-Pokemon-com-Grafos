@@ -23,6 +23,6 @@ public class Main {
         Battle battle = new Battle(teamA, teamB);
 
         battle.startBattle();
-        battle.analyzeGraphs();
+        battle.analyzeGraphs(true);
     }
 }

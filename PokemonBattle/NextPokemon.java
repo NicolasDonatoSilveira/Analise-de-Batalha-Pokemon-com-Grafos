@@ -23,13 +23,18 @@ public class NextPokemon {
 		}
 	}
 
-	public static class RankedMove {
+	public static class RankedMove implements Comparable<RankedMove>{
 		Move move;
 		int moveScore;
 
 		public RankedMove(Move move, int moveScore){
 			this.move = move;
 			this.moveScore = moveScore;
+		}
+
+		@Override
+		public int compareTo(RankedMove other) {
+			return Integer.compare(other.moveScore, this.moveScore);
 		}
 
 	}
@@ -73,39 +78,46 @@ public class NextPokemon {
 	}
 
 	public static RankedMove MovePicker(Pokemon pkInimigo, Pokemon pokemon){
-		int moveScore = -40;
-		Move bestMove = pokemon.moves.get(0);
-		for (int i = 0; i < pokemon.moves.size(); i++) {
+		return MoveHeap(pkInimigo,pokemon).peek();
+	}
+
+	public static PriorityQueue<RankedMove> MoveHeap(Pokemon pkInimigo, Pokemon pokemon){
+		PriorityQueue<RankedMove> maxHeap =
+			new PriorityQueue<>();
+
+		for (Move move : pokemon.moves) {
 
 			double effectiveness = 1.0;
-			int newScore = 0;
+			int score = 0;
 
 			for (Type enemyType : pkInimigo.types) {
 				effectiveness *= TypeChart.get(
-					pokemon.moves.get(i).type,
+					move.type,
 					enemyType
 				);
 			}
 
-			if (effectiveness == 4) newScore = 40;
-			else if (effectiveness == 2) newScore = 20;
-			else if (effectiveness == 1) newScore = 0;
-			else if (effectiveness == 0.5) newScore = -20;
-			else newScore = -40;
+			if (effectiveness == 4) score = 40;
+			else if (effectiveness == 2) score = 20;
+			else if (effectiveness == 1) score = 0;
+			else if (effectiveness == 0.5) score = -20;
+			else score = -40;
 
-			newScore += pokemon.moves.get(i).power/10;
+			score += move.power / 10;
 
 			for (Type type : pokemon.types) {
-				if(type == pokemon.moves.get(i).type) newScore += 10;
+				if(type == move.type)
+					score += 10;
 			}
 
-			if(pokemon.moves.get(i).category == Category.STATUS) newScore = -80;
+			if(move.category == Category.STATUS)
+				score = -80;
 
-			if(newScore > moveScore){
-				moveScore = newScore;
-				bestMove = pokemon.moves.get(i);
-			}
+			maxHeap.add(
+				new RankedMove(move, score)
+			);
 		}
-		return new RankedMove(bestMove, moveScore);
+
+		return maxHeap;
 	}
 }

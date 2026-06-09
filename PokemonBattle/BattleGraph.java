@@ -1,6 +1,3 @@
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.*;
 
 public class BattleGraph {
@@ -30,8 +27,9 @@ public class BattleGraph {
     private Map<String, Node> nodes = new HashMap<>();
     private Node root;
 
-    public BattleGraph(State initialState) {
-        this.root = buildGraph(initialState);
+    public BattleGraph(State initialState, boolean isOptimized) {
+        if(isOptimized) this.root = buildGraphOptimized(initialState);
+        else this.root = buildGraph(initialState);
     }
 
     private Node buildGraph(State state) {
@@ -56,6 +54,31 @@ public class BattleGraph {
                     ));
                 }
             }
+        }
+
+        return node;
+    }
+
+    private Node buildGraphOptimized(State state) {
+        String key = state.identity();
+
+        if (nodes.containsKey(key)) {
+            return nodes.get(key);
+        }
+
+        Node node = new Node(state);
+        nodes.put(key, node); // registra ANTES de expandir para evitar loop infinito
+
+        if (!node.isTerminal) {
+            int move1 = state.p1.moves.indexOf(NextPokemon.MovePicker(state.p2, state.p1).move);
+            int move2 = state.p2.moves.indexOf(NextPokemon.MovePicker(state.p1, state.p2).move);
+            State next = state.step(move1, move2);
+            Node nextNode = buildGraph(next);
+            node.edges.add(new Edge(
+                state.p1.moves.get(move1),
+                state.p2.moves.get(move2),
+                nextNode
+            ));
         }
 
         return node;
@@ -123,42 +146,4 @@ public class BattleGraph {
 
     public Node getRoot() { return root; }
     public Map<String, Node> getAllNodes() { return nodes; }
-
-    public void exportToDot(String filename) throws IOException {
-        PrintWriter writer = new PrintWriter(new FileWriter(filename));
-
-        writer.println("digraph BattleGraph {");
-        writer.println("rankdir=LR;");
-
-        for (Node node : nodes.values()) {
-
-            String nodeId = node.state.identity();
-
-            if (node.isTerminal) {
-                writer.printf(
-                    "\"%s\" [shape=doublecircle];%n",
-                    nodeId
-                );
-            }
-
-            for (Edge edge : node.edges) {
-
-                String targetId = edge.target.state.identity();
-
-                String label =
-                    edge.move1.name + " / " +
-                    edge.move2.name;
-
-                writer.printf(
-                    "\"%s\" -> \"%s\" [label=\"%s\"];%n",
-                    nodeId,
-                    targetId,
-                    label
-                );
-            }
-        }
-
-        writer.println("}");
-        writer.close();
-    }
 }

@@ -55,7 +55,7 @@ public class Battle {
             System.out.println("\nTIME A VENCEU!");
     }
 
-    public void analyzeGraphs() {
+    public void analyzeGraphs(boolean isOptimized) {
 
         System.out.println("\n============================================================");
         System.out.println("ANÁLISE DE GRAFOS — todos os matchups 1v1");
@@ -75,7 +75,7 @@ public class Battle {
                 p2.currentHP = 100;
 
                 State initial = new State(p1, p2);
-                BattleGraph graph = new BattleGraph(initial);
+                BattleGraph graph = new BattleGraph(initial, isOptimized);
 
                 int[] wins = graph.countWins();
                 int winsP1 = wins[0];
